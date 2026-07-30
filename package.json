@@ -1,0 +1,10 @@
+{
+  "name": "dds-demo-preset-system",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "create-demo": "node scripts/create-demo.mjs",
+    "serve": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs"
+  }
+}
