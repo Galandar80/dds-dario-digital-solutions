@@ -1,3 +1,5 @@
+const rendererScriptUrl = document.currentScript?.src || "";
+
 const layouts = {
   food: {
     nav: ["specialita", "menu", "recensioni", "contatti"],
@@ -183,7 +185,7 @@ function renderApp(cfg) {
     const featureStyles = document.createElement("link");
     featureStyles.rel = "stylesheet";
     featureStyles.dataset.ddsFeatures = "";
-    featureStyles.href = new URL("../css/features.css", document.currentScript.src).href;
+    featureStyles.href = new URL("../css/features.css", rendererScriptUrl || window.location.href).href;
     document.head.append(featureStyles);
   }
   root.dataset.preset = cfg.preset;
