@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Gestione contenuti — DDS</title>
+  <script>if (location.protocol !== "file:" && !location.pathname.endsWith("/")) location.replace(`${location.pathname}/${location.search}${location.hash}`);</script>
   <link rel="stylesheet" href="../../../shared/admin/admin.css">
   <script src="../config.js"></script>
   <script src="../content-backend.js"></script>
@@ -31,6 +32,18 @@
         <label>Password<input id="login-password" type="password" autocomplete="current-password" required></label>
         <button class="primary" type="submit">Accedi</button>
         <p class="form-status" id="login-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel login-panel" id="password-panel" hidden>
+      <p class="admin-kicker">Primo accesso</p>
+      <h2>Scegli la password amministratore</h2>
+      <p>Il collegamento ricevuto via email è stato verificato. Imposta una password di almeno 10 caratteri per completare l’accesso.</p>
+      <form id="password-form">
+        <label>Nuova password<input id="new-password" type="password" autocomplete="new-password" minlength="10" required></label>
+        <label>Conferma password<input id="confirm-password" type="password" autocomplete="new-password" minlength="10" required></label>
+        <button class="primary" type="submit">Salva password</button>
+        <p class="form-status" id="password-status" role="status"></p>
       </form>
     </section>
 
