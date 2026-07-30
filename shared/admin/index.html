@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Gestione contenuti — DDS</title>
+  <link rel="stylesheet" href="../../../shared/admin/admin.css">
+  <script src="../config.js"></script>
+  <script src="../content-backend.js"></script>
+  <script src="../../../shared/js/content-api.js"></script>
+  <script src="../../../shared/admin/admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div><span class="admin-kicker">DDS Content Manager</span><h1 id="admin-title">Gestione attività</h1></div>
+      <div class="admin-actions"><a href="../" target="_blank" rel="noopener">Apri il sito</a><button id="logout" type="button" hidden>Esci</button></div>
+    </header>
+
+    <section class="panel setup-panel" id="setup-panel" hidden>
+      <h2>Collegamento protetto da completare</h2>
+      <p>L’area amministrativa è pronta, ma deve essere collegata al progetto Supabase dedicato prima di poter accedere.</p>
+    </section>
+
+    <section class="panel login-panel" id="login-panel" hidden>
+      <p class="admin-kicker">Accesso riservato</p>
+      <h2>Accedi come amministratore</h2>
+      <form id="login-form">
+        <label>Email<input id="login-email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Accedi</button>
+        <p class="form-status" id="login-status" role="status"></p>
+      </form>
+    </section>
+
+    <form class="editor" id="editor" hidden>
+      <section class="panel">
+        <div class="section-title"><div><p class="admin-kicker">Contenuto opzionale</p><h2>Menu del giorno</h2></div><label class="switch"><input id="daily-enabled" type="checkbox"><span>Mostra sul sito</span></label></div>
+        <div class="form-grid">
+          <label>Titolo<input id="daily-title" type="text" value="Menu del giorno"></label>
+          <label>Data mostrata<input id="daily-date-label" type="text" placeholder="Es. Lunedì 27 luglio"></label>
+          <label>Nascondi automaticamente dopo<input id="daily-valid-until" type="date"></label>
+          <label>Testo alternativo<input id="daily-alt" type="text" placeholder="Menu del giorno di Astone"></label>
+        </div>
+        <label>Nota<textarea id="daily-note" rows="3" placeholder="Informazioni, disponibilità o prenotazioni"></textarea></label>
+        <div class="upload-grid">
+          <label class="upload-box">Carica una nuova immagine<input id="daily-image" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG o WebP · massimo 5 MB</small></label>
+          <figure class="image-preview"><img id="daily-preview" alt="Anteprima menu del giorno"><figcaption>L’immagine pubblicata sul sito</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title"><div><p class="admin-kicker">Listino permanente</p><h2 id="catalog-heading">Menu ordinario</h2></div><button id="add-category" type="button">+ Categoria</button></div>
+        <div id="catalog-editor"></div>
+      </section>
+
+      <div class="publish-bar"><p class="form-status" id="save-status" role="status"></p><button class="primary" type="submit">Pubblica modifiche</button></div>
+    </form>
+  </main>
+</body>
+</html>
